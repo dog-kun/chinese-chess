@@ -5,7 +5,12 @@ const { v4: uuidv4 } = require('uuid');
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server, {
+    cors: {
+        origin: "*",   // 或者指定你的前端域名
+        methods: ["GET", "POST"]
+    }
+});
 
 app.use(express.static('public'));
 
